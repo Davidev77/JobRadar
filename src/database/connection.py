@@ -2,7 +2,7 @@ import psycopg
 from src.config import DATABASE_URL 
 
 def get_connection():
-    return psycopg.connect(DATABASE_URL)
+    return psycopg.connect(DATABASE_URL, prepare_threshold=None)
 
 def test_connection():
     with get_connection() as conn:

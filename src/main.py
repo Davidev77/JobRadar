@@ -2,10 +2,12 @@ from src.companies import TARGET_COMPANIES
 from src.database.repository import get_or_create_company, insert_jobs
 from src.extractors.greenhouse import GreenhouseExtractor
 from src.extractors.lever import LeverExtractor
+from src.extractors.getonboard import GetOnBoardExtractor
 
 EXTRACTORS = {
     "greenhouse": GreenhouseExtractor,
     "lever": LeverExtractor,
+    "getonboard": GetOnBoardExtractor,
 }
 
 
