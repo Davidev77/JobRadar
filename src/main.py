@@ -3,6 +3,7 @@ from src.database.repository import get_or_create_company, insert_jobs
 from src.extractors.greenhouse import GreenhouseExtractor
 from src.extractors.lever import LeverExtractor
 from src.extractors.getonboard import GetOnBoardExtractor
+from src.scoring import calculate_match_score
 
 EXTRACTORS = {
     "greenhouse": GreenhouseExtractor,
@@ -29,6 +30,8 @@ def run_pipeline():
             company_id = get_or_create_company(name, career_url, ats_type)
             extractor = extractor_cls(company_id=company_id, career_url=career_url)
             jobs = extractor.fetch_jobs()
+            for job in jobs:
+                job["match_score"] = calculate_match_score(job)
             new_jobs = insert_jobs(jobs)
 
             total_extracted += len(jobs)

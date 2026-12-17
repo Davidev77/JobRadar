@@ -18,8 +18,8 @@ def get_or_create_company(name: str, career_url: str, ats_type: str) -> int:
 
 def insert_jobs(jobs: list[dict]) -> int:
     query = """
-        INSERT INTO jobs (company_id, external_id, title, location, is_remote, url)
-        VALUES (%s, %s, %s, %s, %s, %s)
+        INSERT INTO jobs (company_id, external_id, title, location, is_remote, url, match_score)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
         ON CONFLICT (company_id, external_id) DO NOTHING;
     """
     new_jobs_count = 0
@@ -35,6 +35,7 @@ def insert_jobs(jobs: list[dict]) -> int:
                         job["location"],
                         job["is_remote"],
                         job["url"],
+                        job.get("match_score", 0),
                     ),
                 )
                 new_jobs_count += cur.rowcount
