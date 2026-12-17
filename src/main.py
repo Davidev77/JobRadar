@@ -4,6 +4,7 @@ from src.extractors.greenhouse import GreenhouseExtractor
 from src.extractors.lever import LeverExtractor
 from src.extractors.getonboard import GetOnBoardExtractor
 from src.scoring import calculate_match_score
+from src.notifier import notify_new_matches
 
 EXTRACTORS = {
     "greenhouse": GreenhouseExtractor,
@@ -43,6 +44,8 @@ def run_pipeline():
 
     print("-" * 50)
     print(f"RESUMEN TOTAL -> Extraídas: {total_extracted} | Nuevas en Supabase: {total_inserted}")
+
+    notify_new_matches(min_score=55)
 
 
 if __name__ == "__main__":
