@@ -192,11 +192,11 @@ El scoring, la deduplicación y las alertas funcionan sin cambios adicionales.
 
 ## Posibles mejoras
 
-- [ ] Extractores para ATS adicionales (Ashby, Lever, Workable, etc)
-- [ ] Dashboard en Power BI con tendencias semanales de tecnologías demandadas
-- [ ] Pruebas unitarias del motor de scoring
-- [ ] Logging estructurado y métricas por ejecución
-- [ ] Contenerización con Docker
+- Extractores para ATS adicionales (Ashby, Lever, Workable, etc.)
+- Dashboard en Power BI con tendencias semanales de tecnologías demandadas
+- Pruebas unitarias del motor de scoring
+- Logging estructurado y métricas por ejecución
+- Contenerización con Docker
 
 ---
 
@@ -204,4 +204,4 @@ El scoring, la deduplicación y las alertas funcionan sin cambios adicionales.
 
 [@Davidev77](https://github.com/Davidev77)
 
-Sí te interesa colaborar abre un issue o escríbeme
+Si te interesa colaborar abre un issue o escríbeme
